@@ -1,0 +1,70 @@
+
+<html>
+<head>
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+  <div class="badge badge-top-left"></div>
+  <div class="badge badge-top-right"></div>
+  <div class="badge badge-bottom-left"></div>
+  <div class="badge badge-bottom-right"></div>
+  <div class="badge badge-mid-left"></div>
+  <div class="badge badge-mid-right"></div>
+  <div class="badge badge-center"></div>
+
+  <div class="wrapper">
+    <h1 class="heading">Graphic Era Deemed to be University</h1>
+    <h2 class="subheading">Student Management Portal</h2>
+
+    <section id="auth-area">
+      <input type="text" id="loginUser" placeholder="Username">
+      <input type="password" id="loginPass" placeholder="Password">
+      <button onclick="doLogin()">Login</button>
+      <button onclick="doRegister()">Register</button>
+      <p id="auth-msg"></p>
+    </section>
+
+    <section id="admin-area" style="display:none;">
+      <h3>Administrator Dashboard</h3>
+      <input type="text" id="studentName" placeholder="Student Name">
+      <input type="text" id="studentRoll" placeholder="Roll Number">
+      <input type="text" id="studentCourse" placeholder="Course">
+      <button onclick="addStudent()">Add Student</button>
+      <br><br>
+      <input type="text" id="searchBox" placeholder="Search Student" oninput="searchStudent()">
+      <div id="studentList"></div>
+    </section>
+
+    <section id="student-area" style="display:none;">
+      <h3>Student Dashboard</h3>
+      <p id="student-welcome"></p>
+      <p><strong>Roll Number:</strong> <span id="student-roll"></span></p>
+      <p><strong>Course:</strong> <span id="student-course"></span></p>
+      <button onclick="doLogout()">Logout</button>
+    </section>
+
+    <section id="exit-area" style="display:none;">
+      <button onclick="doLogout()">Logout</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function switchMode() {
+      const body = document.body;
+      const btn = document.getElementById("mode-btn");
+      if (body.classList.contains("light")) {
+        body.classList.remove("light");
+        body.classList.add("dark");
+        btn.innerText = "Enable Light Theme";
+      } else {
+        body.classList.remove("dark");
+        body.classList.add("light");
+        btn.innerText = "Enable Dark Theme";
+      }
+    }
+  </script>
+</body>
+</html>
